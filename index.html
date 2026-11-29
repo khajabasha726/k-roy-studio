@@ -1,74 +1,459 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d18">
-<title>K Roy Studio | Official</title>
-<meta name="description" content="Discover apps by K Roy Studio.">
+
+<title>K Roy Studio | Official Apps</title>
+
+<meta name="description" content="Welcome to K Roy Studio. Discover Gallery K and more innovative applications.">
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#080d18;color:#fff;line-height:1.6}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #202b40}
-.logo{font-size:23px;font-weight:800;letter-spacing:1px}
-.logo span{color:#65a8ff}
-nav a{color:#ccd6e7;text-decoration:none;margin-left:18px;font-size:14px}
-.hero{text-align:center;padding:90px 20px 75px;background:radial-gradient(ellipse at top,#18345d,#080d18 70%)}
-.tag{color:#80b8ff;font-size:13px;letter-spacing:3px}
-h1{font-size:clamp(38px,8vw,65px);line-height:1.12;margin:20px 0}
-h1 span{color:#75adff}
-.hero p{color:#aab7cb;max-width:550px;margin:0 auto 28px}
-.btn{display:inline-block;background:#367ff0;color:white;padding:13px 25px;border-radius:9px;text-decoration:none;font-weight:bold}
-section{padding:65px 7%;max-width:1050px;margin:auto}
-h2{font-size:30px;margin-bottom:12px}
-.sub{color:#9eabc0;margin-bottom:28px}
-.card{background:#111c2e;border:1px solid #263650;border-radius:17px;padding:25px;max-width:570px}
-.appicon{width:65px;height:65px;border-radius:17px;background:linear-gradient(135deg,#2768dc,#9b65f6);display:grid;place-items:center;font-size:28px;margin-bottom:18px}
-.card p{color:#aab7cb;margin:10px 0 20px}
-.status{font-size:12px;color:#82d9a7;margin-bottom:15px}
-footer{text-align:center;padding:30px;color:#8795aa;border-top:1px solid #202b40;font-size:13px}
-@media(max-width:500px){nav a{margin-left:9px;font-size:12px}header{padding:18px 5%}}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#080d18;
+  color:#ffffff;
+  line-height:1.7;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:#080d18;
+  border-bottom:1px solid #263650;
+  padding:18px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.logo span{
+  color:#68aaff;
+}
+
+nav{
+  display:flex;
+  gap:20px;
+}
+
+nav a{
+  color:#c5d1e5;
+  text-decoration:none;
+  font-size:14px;
+}
+
+nav a:hover{
+  color:#68aaff;
+}
+
+.hero{
+  text-align:center;
+  padding:100px 20px;
+  background:radial-gradient(ellipse at top,#173967,#080d18 70%);
+}
+
+.tag{
+  color:#70b5ff;
+  letter-spacing:4px;
+  font-size:13px;
+  font-weight:bold;
+}
+
+.hero h1{
+  font-size:clamp(38px,7vw,68px);
+  line-height:1.2;
+  margin:25px 0;
+}
+
+.hero h1 span{
+  color:#70aaff;
+}
+
+.hero p{
+  color:#b2c0d5;
+  max-width:650px;
+  margin:0 auto 30px;
+  font-size:17px;
+}
+
+.btn{
+  display:inline-block;
+  background:linear-gradient(100deg,#287af0,#7954e9);
+  color:white;
+  padding:14px 26px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:bold;
+  border:0;
+  cursor:pointer;
+  font-size:15px;
+}
+
+.btn:hover{
+  opacity:.88;
+}
+
+section{
+  max-width:1100px;
+  margin:auto;
+  padding:75px 7%;
+}
+
+.section-title{
+  font-size:34px;
+  margin-bottom:10px;
+}
+
+.subtitle{
+  color:#a8b7ce;
+  margin-bottom:30px;
+}
+
+.app-card{
+  background:linear-gradient(145deg,#14243d,#101a2b);
+  border:1px solid #304665;
+  border-radius:20px;
+  padding:30px;
+  max-width:650px;
+  box-shadow:0 15px 45px rgba(0,0,0,.2);
+}
+
+.app-icon{
+  width:125px;
+  height:125px;
+  object-fit:cover;
+  border-radius:25px;
+  display:block;
+  margin-bottom:22px;
+  border:1px solid #425b83;
+}
+
+.app-card h3{
+  font-size:28px;
+  margin-bottom:5px;
+}
+
+.status{
+  color:#70dda9;
+  font-size:14px;
+  margin-bottom:15px;
+}
+
+.app-card p{
+  color:#b2c0d5;
+  margin-bottom:22px;
+}
+
+.features{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:18px;
+}
+
+.feature{
+  background:#111e32;
+  border:1px solid #293e5d;
+  border-radius:15px;
+  padding:22px;
+}
+
+.feature .emoji{
+  font-size:30px;
+}
+
+.feature h3{
+  margin:10px 0;
+}
+
+.feature p{
+  color:#aab8cc;
+  font-size:14px;
+}
+
+.about{
+  background:#101c30;
+  border:1px solid #263b59;
+  border-radius:18px;
+  padding:30px;
+}
+
+.about p{
+  color:#b2c0d5;
+}
+
+.download-box{
+  text-align:center;
+  background:linear-gradient(135deg,#142d50,#251c4c);
+  border:1px solid #385581;
+  border-radius:20px;
+  padding:35px 20px;
+}
+
+.download-box p{
+  color:#b6c4d8;
+  margin:12px 0 22px;
+}
+
+.coming-soon{
+  display:inline-block;
+  background:#34445e;
+  color:#d5dfed;
+  padding:12px 22px;
+  border-radius:9px;
+  font-weight:bold;
+}
+
+.share-area{
+  text-align:center;
+  padding-top:15px;
+}
+
+footer{
+  border-top:1px solid #263650;
+  padding:30px 15px;
+  text-align:center;
+  color:#8f9db2;
+  font-size:13px;
+}
+
+footer a{
+  color:#75adff;
+  text-decoration:none;
+}
+
+@media(max-width:550px){
+  header{
+    padding:16px 5%;
+  }
+
+  .logo{
+    font-size:20px;
+  }
+
+  nav{
+    gap:12px;
+  }
+
+  nav a{
+    font-size:12px;
+  }
+
+  .hero{
+    padding:75px 18px;
+  }
+
+  section{
+    padding:55px 6%;
+  }
+
+  .app-card{
+    padding:22px;
+  }
+
+  .section-title{
+    font-size:29px;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">K ROY <span>STUDIO</span></div>
-<nav><a href="#home">Home</a><a href="#apps">Apps</a><a href="#about">About</a></nav>
+  <div class="logo">K ROY <span>STUDIO</span></div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#apps">Apps</a>
+    <a href="#about">About</a>
+  </nav>
 </header>
 
+<main>
+
 <div class="hero" id="home">
-<div class="tag">APPS • INNOVATION • TECHNOLOGY</div>
-<h1>Welcome to<br><span>K Roy Studio</span></h1>
-<p>Discover useful apps, explore new features and experience technology made with creativity.</p>
-<a class="btn" href="#apps">Explore Our Apps ↓</a>
+  <div class="tag">APPS • INNOVATION • TECHNOLOGY</div>
+
+  <h1>
+    Welcome to<br>
+    <span>K Roy Studio</span>
+  </h1>
+
+  <p>
+    Discover useful applications, explore new features
+    and experience technology made with creativity.
+  </p>
+
+  <a class="btn" href="#apps">Explore Our Apps ↓</a>
 </div>
 
 <section id="apps">
-<h2>Our Apps</h2>
-<p class="sub">Explore applications from K Roy Studio.</p>
-<div class="card">
-<div class="appicon">📸</div>
-<h3>Gallery K</h3>
-<div class="status">● Official App</div>
-<p>A beautiful place to explore and manage your photos and videos.</p>
-<a class="btn" href="#download">Download Coming Soon</a>
-</div>
+
+  <h2 class="section-title">Our Apps</h2>
+
+  <p class="subtitle">
+    Explore applications from K Roy Studio.
+  </p>
+
+  <div class="app-card">
+
+    <img
+      class="app-icon"
+      src="IMG-20261117-WA0011.jpg"
+      alt="Gallery K Official App Icon"
+    >
+
+    <h3>Gallery K</h3>
+
+    <div class="status">● Official App</div>
+
+    <p>
+      A beautiful place to explore and manage
+      your photos and videos.
+    </p>
+
+    <a class="btn" href="#download">
+      Explore Gallery K
+    </a>
+
+  </div>
+
+</section>
+
+<section id="features">
+
+  <h2 class="section-title">Gallery K Features</h2>
+
+  <p class="subtitle">
+    Designed to make your gallery experience better.
+  </p>
+
+  <div class="features">
+
+    <div class="feature">
+      <div class="emoji">🖼️</div>
+      <h3>Photo Gallery</h3>
+      <p>Explore and manage your photos.</p>
+    </div>
+
+    <div class="feature">
+      <div class="emoji">🎬</div>
+      <h3>Video Player</h3>
+      <p>Enjoy your videos inside Gallery K.</p>
+    </div>
+
+    <div class="feature">
+      <div class="emoji">📁</div>
+      <h3>Albums</h3>
+      <p>Keep your media organized.</p>
+    </div>
+
+    <div class="feature">
+      <div class="emoji">🔒</div>
+      <h3>Privacy</h3>
+      <p>Explore privacy features in your gallery.</p>
+    </div>
+
+  </div>
+
 </section>
 
 <section id="about">
-<h2>About K Roy Studio</h2>
-<p class="sub">A creative space for apps, innovation and technology. More applications coming soon.</p>
+
+  <h2 class="section-title">About K Roy Studio</h2>
+
+  <div class="about">
+    <p>
+      K Roy Studio is a creative platform focused on
+      developing useful applications and technology
+      experiences.
+      <br><br>
+      Gallery K is our first official application.
+      More applications and exciting updates are coming soon.
+    </p>
+  </div>
+
 </section>
 
 <section id="download">
-<h2>Gallery K Download</h2>
-<p class="sub">The official download link will be available here after the final release.</p>
+
+  <div class="download-box">
+
+    <h2>Download Gallery K</h2>
+
+    <p>
+      Get the official Gallery K application.
+      The download will be available after the final release.
+    </p>
+
+    <span class="coming-soon">
+      Download Coming Soon
+    </span>
+
+  </div>
+
 </section>
 
+<div class="share-area">
+  <button class="btn" onclick="shareWebsite()">
+    Share K Roy Studio
+  </button>
+</div>
+
+</main>
+
 <footer>
-© 2026 K Roy Studio. All rights reserved.
+
+  <p>
+    © 2026 K Roy Studio. All rights reserved.
+  </p>
+
+  <p>
+    Apps • Innovation • Technology
+  </p>
+
 </footer>
+
+<script>
+function shareWebsite(){
+
+  const url = window.location.href;
+
+  if(navigator.share){
+    navigator.share({
+      title:"K Roy Studio",
+      text:"Discover apps from K Roy Studio.",
+      url:url
+    }).catch(()=>{});
+  }else if(navigator.clipboard){
+    navigator.clipboard.writeText(url)
+      .then(()=>alert("Website link copied!"))
+      .catch(()=>alert("Please copy the website link from your browser."));
+  }else{
+    alert("Website: "+url);
+  }
+
+}
+</script>
+
 </body>
 </html>
